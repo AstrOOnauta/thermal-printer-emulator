@@ -335,7 +335,7 @@ pub fn build_tray(app: &AppHandle) -> tauri::Result<()> {
     {
         let template =
             tauri::image::Image::from_bytes(include_bytes!("../icons/tray-template.png"))?;
-        tray = tray.icon(template).icon_as_template(true);
+        tray = tray.icon_templated(template);
     }
     #[cfg(not(target_os = "macos"))]
     if let Some(icon) = app.default_window_icon() {
